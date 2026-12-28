@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.tanuja.calculator'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.tanuja.calculator'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir('generated/webAssets')]
+}
+
+// The web files at the project root are the single source of truth.
+tasks.register('syncWebAssets', Sync) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html', 'style.css', 'calculator.js', 'script.js', 'manifest.json', 'sw.js', 'icons/**'
+    }
+    into(layout.buildDirectory.dir('generated/webAssets'))
+}
+tasks.named('preBuild').configure { dependsOn('syncWebAssets') }

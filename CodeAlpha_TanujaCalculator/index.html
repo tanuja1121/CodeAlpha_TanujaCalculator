@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fa">
+  <meta name="description" content="A simple, fast calculator with live results, memory and calculation history.">
+  <title>TANUJA Calc | Calculator</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script src="calculator.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Tanuja Calc home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>TANUJA<span class="brand-accent"> Calc</span></span>
+      </a>
+      <div class="header-actions">
+        <button id="installButton" class="secondary-button" type="button" hidden>Install app</button>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Switch to dark mode" title="Switch theme"><span aria-hidden="true">☾</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="page-title">
+      <h1>Calculator<span>.</span></h1>
+      <p>Quick calculations, clear results.</p>
+    </section>
+    <div class="layout">
+      <section class="calculator" aria-label="Calculator keypad">
+        <div class="calculator-top">
+          <span class="mode-label"><span class="status-dot"></span>Standard</span>
+          <button type="button" id="copyResult" class="text-button copy-button" aria-label="Copy result" title="Copy result"><span aria-hidden="true">⎘</span> Copy</button>
+        </div>
+        <div class="display">
+          <div class="expression" id="expression" aria-label="Current expression">0</div>
+          <div class="result-row"><span class="equals-mark" aria-hidden="true">=</span><output class="result" id="result" aria-live="polite" aria-atomic="true">0</output></div>
+          <div class="display-bottom"><span id="memoryStatus" class="memory-status"></span><span id="displayStatus" class="display-status">Ready</span></div>
+        </div>
+        <div class="memory" aria-label="Calculator memory">
+          <button type="button" class="memory-key" data-action="mc" title="Clear memory">MC</button>
+          <button type="button" class="memory-key" data-action="mr" title="Recall memory">MR</button>
+          <button type="button" class="memory-key" data-action="mplus" title="Add result to memory">M+</button>
+          <button type="button" class="memory-key" data-action="mminus" title="Subtract result from memory">M−</button>
+        </div>
+        <div class="keypad" id="keypad">
+          <button class="key clear" data-action="clear" type="button" aria-label="Clear all">AC</button>
+          <button class="key function" data-action="backspace" type="button" aria-label="Delete last character">⌫</button>
+          <button class="key function" data-action="percent" type="button" aria-label="Percentage">%</button>
+          <button class="key operator" data-action="operator" data-value="/" type="button" aria-label="Divide">÷</button>
+          <button class="key" data-action="digit" data-value="7" type="button">7</button>
+          <button class="key" data-action="digit" data-value="8" type="button">8</button>
+          <button class="key" data-action="digit" data-value="9" type="button">9</button>
+          <button class="key operator" data-action="operator" data-value="*" type="button" aria-label="Multiply">×</button>
+          <button class="key" data-action="digit" data-value="4" type="button">4</button>
+          <button class="key" data-action="digit" data-value="5" type="button">5</button>
+          <button class="key" data-action="digit" data-value="6" type="button">6</button>
+          <button class="key operator" data-action="operator" data-value="-" type="button" aria-label="Subtract">−</button>
+          <button class="key" data-action="digit" data-value="1" type="button">1</button>
+          <button class="key" data-action="digit" data-value="2" type="button">2</button>
+          <button class="key" data-action="digit" data-value="3" type="button">3</button>
+          <button class="key operator" data-action="operator" data-value="+" type="button" aria-label="Add">+</button>
+          <button class="key function" data-action="sign" type="button" aria-label="Toggle positive or negative">±</button>
+          <button class="key" data-action="digit" data-value="0" type="button">0</button>
+          <button class="key" data-action="decimal" type="button" aria-label="Decimal point">.</button>
+          <button class="key equals" data-action="equals" type="button" aria-label="Calculate result">=</button>
+        </div>
+      </section>
+      <aside class="side-panel" aria-label="Calculation history and help">
+        <section class="history-panel">
+          <div class="panel-heading">
+            <div><h2>History</h2><p>Your recent calculations</p></div>
+            <button class="secondary-button" id="clearHistory" type="button" disabled>Clear</button>
+          </div>
+          <div class="history-list" id="historyList" aria-live="polite"></div>
+          <div class="history-empty" id="historyEmpty">
+            <span class="empty-symbol" aria-hidden="true">↶</span>
+            <strong>No calculations yet</strong>
+            <p>Complete a calculation to keep it here.</p>
+          </div>
+        </section>
+        <section class="shortcuts">
+          <h2>Keyboard shortcuts</h2>
+          <div class="shortcut-row"><span>Numbers and operations</span><span class="keys"><kbd>0–9</kbd><kbd>+ − * /</kbd></span></div>
+          <div class="shortcut-row"><span>Calculate</span><kbd>Enter</kbd></div>
+          <div class="shortcut-row"><span>Delete</span><kbd>Backspace</kbd></div>
+          <div class="shortcut-row"><span>Clear</span><kbd>Esc</kbd></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>This calculator needs JavaScript to work.</noscript>
+</body>
+</html>
